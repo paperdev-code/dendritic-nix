@@ -8,7 +8,7 @@ let
     pkg: opts:
     opts
     // {
-      command = "${lib.getBin pkg}/bin/${lib.getName pkg}";
+      command = lib.getExe pkg;
       excludes = "vendor/*";
     };
 
