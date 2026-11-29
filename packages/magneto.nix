@@ -91,4 +91,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   meta.license = lib.licenses.gpl3Only;
+  meta.mainProgram = "magneto-app";
 })
