@@ -9,6 +9,10 @@
       remotePlay.openFirewall = true;
     };
 
+    environment.systemPackages = [
+      pkgs.protontricks
+    ];
+
     hjem.extraModules = [ config.modules.programs.steam.hjem ];
   };
 
