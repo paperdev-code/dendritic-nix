@@ -17,6 +17,8 @@
         servers.gregtech-nh = {
           enable = true;
           package = gregtech-nh-server;
+
+          autoStart = false;
           restart = "on-failure";
 
           serverProperties = {
