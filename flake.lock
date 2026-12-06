@@ -34,6 +34,27 @@
         "type": "github"
       }
     },
+    "dendritic": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796557175,
+        "narHash": "sha256-QkbywHuYFosGI6yJrF5f/SDhW8aRilxJmQeWc0Jhc5U=",
+        "owner": "paperdev-code",
+        "repo": "dendritic",
+        "rev": "7cded32660f02c5a2008b68cfc0ac23a390029ae",
+        "type": "github"
+      },
+      "original": {
+        "owner": "paperdev-code",
+        "ref": "main",
+        "repo": "dendritic",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -246,6 +267,7 @@
     },
     "root": {
       "inputs": {
+        "dendritic": "dendritic",
         "disko": "disko",
         "hjem": "hjem",
         "llm-agents": "llm-agents",

@@ -15,7 +15,7 @@ let
     ;
   allSystems = import inputs.systems;
   eachSystem = genAttrs allSystems;
-  packagePaths = inputs.self.lib.dendritic.listNixFilesRecursive (paths.root "packages");
+  packagePaths = inputs.dendritic.lib.listNixFilesRecursive (paths.root "packages");
 
   toAttrs = map (package: {
     ${getName package} = package;
