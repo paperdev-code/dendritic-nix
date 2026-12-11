@@ -1,4 +1,4 @@
-{ inputs, lib, ... }:
+{ inputs, ... }:
 {
   modules.services.gregtech-nh.nixos =
     this@{ pkgs, ... }:
@@ -51,32 +51,14 @@
       };
 
       systemd.services."minecraft-server-gregtech-nh" = {
-        egress-only = true;
-
-        serviceConfig = {
-          TimeoutStartSec = 10;
-
-          # additional hardening
-          ProtectSystem = "strict";
-          NoNewPrivileges = true;
-          ReadWritePaths = [ "${this.config.services.minecraft-servers.dataDir}/gregtech-nh" ];
-          RestrictAddressFamilies = lib.mkForce [
-            "AF_INET"
-            "AF_UNIX"
+        hardening = {
+          enable = true;
+          directories = [
+            {
+              path = "${this.config.services.minecraft-servers.dataDir}/gregtech-nh";
+              readonly = false;
+            }
           ];
-          SystemCallFilter = [
-            "~@clock"
-            "~@cpu-emulation"
-            "~@debug"
-            "~@module"
-            "~@mount"
-            "~@obsolete"
-            "~@raw-io"
-            "~@reboot"
-            "~@resources"
-            "~@swap"
-          ];
-          RemoveIPC = true;
         };
       };
 

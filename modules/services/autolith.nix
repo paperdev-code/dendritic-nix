@@ -6,8 +6,6 @@
 }:
 let
   inherit (lib) mkOption optional types;
-
-  namespace = "autolith";
   stateDir = "/var/lib/autolith";
 
   environment = [
@@ -22,6 +20,11 @@ let
     "AUTOLITH_ONBOARDING=off"
     "AUTOLITH_BOOT_LINGER=off"
   ];
+
+  writablePath = path: {
+    inherit path;
+    readonly = false;
+  };
 in
 {
   modules.services.autolith.nixos =
@@ -35,20 +38,9 @@ in
         : "''${AUTOLITH_ACP_TOKEN:?AUTOLITH_ACP_TOKEN is not set}"
         autolith start
         exec autolith acp \
-          --http 10.79.0.2:${toString cfg.acpPort} \
+          --http 127.0.0.1:${toString cfg.acpPort} \
           --token "$AUTOLITH_ACP_TOKEN" \
           --permissions full
-      '';
-
-      # note: wait for autolith to start the world server; otherwise the
-      # TUI would spawn one in its own cgroup.
-      tmuxPre = pkgs.writeShellScript "autolith-tmux-preflight" ''
-        set -eu
-        for _ in $(seq 1 60); do
-          autolith status 2>/dev/null | grep -q "world server PID" && exit 0
-          sleep 1
-        done
-        exit 1
       '';
 
       tmuxStart = pkgs.writeShellScript "autolith-tmux-start" ''
@@ -81,8 +73,6 @@ in
       };
 
       config = {
-        environment.systemPackages = [ pkgs.tmux ];
-
         users.groups.autolith = { };
 
         users.users.autolith = {
@@ -112,70 +102,47 @@ in
 
         environment.etc."autolith/init.lisp".source = paths.dotfile "autolith/init.lisp";
 
-        services.network-namespaces.${namespace} = {
-          hostAddress = "10.79.0.1";
-          address = "10.79.0.2";
-          hostInterface = "veth-autolith";
-          namespaceInterface = "eth-autolith";
-        };
-
-        # accept replies to host-initiated proxy connections,
-        # drop new connections from the namespace to the host.
-        networking.nftables.tables.autolith-input = {
-          family = "inet";
-          content = ''
-            chain input {
-              type filter hook input priority filter; policy accept;
-              ct state established,related accept
-              iifname "veth-autolith" drop
-            }
-          '';
-        };
-
         systemd.services.autolith = {
-          network-namespace = namespace;
-          network-namespace-allow = [ "10.79.0.1" ];
-          hardening = true;
-
           wantedBy = [ "multi-user.target" ];
+
           path = [
             cfg.package
             pkgs.bash
             pkgs.coreutils
             pkgs.git
             pkgs.openssl
-            pkgs.cacert
           ];
 
           serviceConfig = {
             User = "autolith";
             Group = "autolith";
-            UMask = "0077";
+
             WorkingDirectory = "${stateDir}/workspace";
             EnvironmentFile = optional (cfg.envFile != null) cfg.envFile;
             Environment = environment;
             ExecStart = wrapper;
             Restart = "on-failure";
+
             TimeoutStartSec = 900;
-            KillMode = "control-group";
-
-            # note: SBCL compiles code at runtime
+            RestrictAddressFamilies = [ "AF_INET" ];
+            IPAddressAllow = [ "127.0.0.1" ];
             MemoryDenyWriteExecute = false;
+          };
 
-            ReadWritePaths = [
-              "${stateDir}/workspace"
-              "${stateDir}/config"
-              "${stateDir}/data"
-              "${stateDir}/state"
-              "${stateDir}/cache"
+          hardening = {
+            enable = true;
+            directories = [
+              (writablePath "${stateDir}/workspace")
+              (writablePath "${stateDir}/config")
+              (writablePath "${stateDir}/data")
+              (writablePath "${stateDir}/state")
+              (writablePath "${stateDir}/cache")
             ];
+            files = [ "/etc/autolith/init.lisp" ];
           };
         };
 
         systemd.services.autolith-tmux = {
-          network-namespace = namespace;
-          hardening = true;
-
           wantedBy = [ "multi-user.target" ];
           after = [ "autolith.service" ];
           requires = [ "autolith.service" ];
@@ -190,31 +157,39 @@ in
             pkgs.tmux
           ];
 
+          hardening = {
+            enable = true;
+            directories = [
+              "${stateDir}/workspace"
+              (writablePath "${stateDir}/config")
+              (writablePath "${stateDir}/data")
+              (writablePath "${stateDir}/state")
+              (writablePath "${stateDir}/cache")
+            ];
+            files = [ "/etc/autolith/init.lisp" ];
+          };
+
+          unitConfig.JoinsNamespaceOf = [ "autolith.service" ];
+
           serviceConfig = {
+            Type = "oneshot";
             User = "autolith";
             Group = "autolith";
-            UMask = "0077";
-            WorkingDirectory = "${stateDir}/workspace";
-            RuntimeDirectory = "autolith";
-            RuntimeDirectoryMode = "0750";
-            Type = "oneshot";
-            RemainAfterExit = true;
-            TimeoutStartSec = 120;
-            ExecStartPre = tmuxPre;
+
+            Environment = environment;
             ExecStart = tmuxStart;
             ExecStop = tmuxStop;
-            KillMode = "control-group";
-            Environment = environment;
 
-            # note: SBCL compiles code at runtime
-            MemoryDenyWriteExecute = false;
-
-            ReadWritePaths = [
-              "${stateDir}/config"
-              "${stateDir}/data"
-              "${stateDir}/state"
-              "${stateDir}/cache"
+            WorkingDirectory = "${stateDir}/workspace";
+            RuntimeDirectory = "autolith";
+            RemainAfterExit = true;
+            TimeoutStartSec = 120;
+            RestrictAddressFamilies = [
+              "AF_UNIX"
+              "AF_INET"
             ];
+            IPAddressAllow = [ "127.0.0.1" ];
+            MemoryDenyWriteExecute = false;
           };
         };
       };

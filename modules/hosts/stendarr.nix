@@ -33,13 +33,13 @@
       common
       cpu.amd
       dashboard
-      egress-only
       hardware.blaze-seven
       persistence
       performance
       services.autolith
       services.frp.client
       services.gregtech-nh
+      services.hardening
       services.openssh
       stubs
       users.jorn
