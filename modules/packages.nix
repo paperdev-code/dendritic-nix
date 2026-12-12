@@ -12,6 +12,8 @@ let
     getName
     intersectAttrs
     mkMerge
+    mkOption
+    types
     ;
   allSystems = import inputs.systems;
   eachSystem = genAttrs allSystems;
@@ -54,11 +56,21 @@ let
     |> toAttrs
     |> mkMerge;
 
-  isFree = package: package.meta.license.free or false;
-  isUnfree = package: !(isFree package);
+  isPackage = package: builtins.isAttrs package && (package.type or null) == "derivation";
+  isBuilder = package: builtins.isAttrs package && package ? __functor;
+  isFree = package: isPackage package && (package.meta.license.free or false);
+  isUnfree = package: isPackage package && !(package.meta.license.free or false);
 in
 {
-  topLevel.packages = eachSystem (system: allPackages isFree pkgs.${system});
+  options.topLevel.legacyPackages = mkOption {
+    type = with types; lazyAttrsOf attrs;
+  };
 
-  topLevel.unfreePackages = eachSystem (system: allPackages isUnfree unfreePkgs.${system});
+  config = {
+    topLevel.packages = eachSystem (system: allPackages isFree pkgs.${system});
+
+    topLevel.unfreePackages = eachSystem (system: allPackages isUnfree unfreePkgs.${system});
+
+    topLevel.legacyPackages = eachSystem (system: allPackages isBuilder pkgs.${system});
+  };
 }
