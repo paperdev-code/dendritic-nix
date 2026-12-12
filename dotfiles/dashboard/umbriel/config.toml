@@ -1,0 +1,109 @@
+[include]
+files = ["shaders/dashboard.toml"]
+
+[general]
+autostart = ["dashboard-system", "dashboard-info", "umbriel msg cursor-hide"]
+show_cheatsheet = false
+
+[output.eDP-1]
+mode = "1920x1080@60"
+scale = 1
+position = [0, 0]
+workspaces = 2
+workspace_axis = "horizontal"
+
+[input.touch]
+enabled = true
+map_to_output = "eDP-1"
+
+[input.cursor]
+hardware_cursor = false
+hide_timeout_ms = 1
+hide_when_typing = true
+
+[layout]
+mode = "dwindle"
+gap = 12
+
+[layout.struts]
+left = 16
+right = 16
+top = 16
+bottom = 16
+
+[appearance]
+border_width = 2
+corner_radius = 12
+
+[appearance.blur]
+radius = 8
+
+[appearance.shadow]
+enabled = true
+softness = 24
+offset_x = 0
+offset_y = 6
+
+[appearance.title_bar]
+mode = "off"
+
+[colors]
+backdrop = "#0b0809ff"
+background = "#151011e6"
+text_primary = "#f5d492ff"
+text_muted = "#9f8960ff"
+accent_primary = "#d99945ff"
+accent_secondary = "#e8c98bff"
+warning = "#ffb454ff"
+error = "#d9614aff"
+insert_hint = "#e8c98be6"
+shadow = "#070405a0"
+
+[colors.border]
+focused = "#d99945ff"
+unfocused = "#4c3620ff"
+outer = "#2a2018ff"
+
+[colors.overview]
+background_tint = "#0b0809b3"
+workspace_background = "#1e1815e6"
+badge = "#f5d492ff"
+
+[effects]
+screen = "dashboard-screen"
+border = "dashboard-border"
+max_fps = 30
+in_capture = true
+
+[animation.workspaces]
+enabled = true
+style = "reveal"
+effect = "dashboard-workspace"
+duration_ms = 360
+curve = "easeout"
+
+[keybinds]
+"Mod+Q" = "window-close"
+"Mod+Return" = "spawn ghostty +new-window"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+Shift+Tab" = "overview-toggle"
+"Mod+Tab" = "window-focus-next"
+"Mod+F" = "window-toggle-fullscreen"
+
+[[window_rule]]
+match.app_id = "^dev\\.dashboard\\.System$"
+default_workspace = 1
+
+[[window_rule]]
+match.app_id = "^dev\\.dashboard\\.Info$"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^dev\\.dashboard\\.(System|Info)$"
+blur = true
+border_effect_unfocused = true

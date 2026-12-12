@@ -139,10 +139,10 @@ def main():
             press_button(gamepad, out, button, keys)
 
         for axis, value, keys in [
-            (ecodes.ABS_HAT0Y, -1, [ecodes.KEY_LEFTALT, ecodes.KEY_K]),
-            (ecodes.ABS_HAT0Y, 1, [ecodes.KEY_LEFTALT, ecodes.KEY_J]),
-            (ecodes.ABS_HAT0X, -1, [ecodes.KEY_LEFTALT, ecodes.KEY_H]),
-            (ecodes.ABS_HAT0X, 1, [ecodes.KEY_LEFTALT, ecodes.KEY_L]),
+            (ecodes.ABS_HAT0Y, -1, [ecodes.KEY_UP]),
+            (ecodes.ABS_HAT0Y, 1, [ecodes.KEY_DOWN]),
+            (ecodes.ABS_HAT0X, -1, [ecodes.KEY_LEFT]),
+            (ecodes.ABS_HAT0X, 1, [ecodes.KEY_RIGHT]),
         ]:
             press_hat(gamepad, out, axis, value, keys)
 
@@ -150,13 +150,25 @@ def main():
             gamepad,
             out,
             ecodes.BTN_TL,
-            [ecodes.KEY_LEFTALT, ecodes.KEY_1],
+            [ecodes.KEY_LEFTMETA, ecodes.KEY_1],
         )
         press_button(
             gamepad,
             out,
             ecodes.BTN_TR,
-            [ecodes.KEY_LEFTALT, ecodes.KEY_2],
+            [ecodes.KEY_LEFTMETA, ecodes.KEY_2],
+        )
+        press_button(
+            gamepad,
+            out,
+            ecodes.BTN_SELECT,
+            [ecodes.KEY_LEFTMETA, ecodes.KEY_LEFTSHIFT, ecodes.KEY_TAB],
+        )
+        press_button(
+            gamepad,
+            out,
+            ecodes.BTN_START,
+            [ecodes.KEY_LEFTMETA, ecodes.KEY_ENTER],
         )
 
         print("evsieve mapping test passed")

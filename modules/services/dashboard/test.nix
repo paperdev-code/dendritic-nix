@@ -40,7 +40,6 @@ in
         testScript = ''
           machine.start();
           machine.wait_for_unit("multi-user.target");
-          machine.wait_for_unit("dashboard.service");
           machine.succeed("modprobe uinput");
           machine.wait_for_file("/dev/uinput");
           machine.succeed("udevadm settle");

@@ -88,41 +88,15 @@ in
 
       dashboard = pkgs.writeShellApplication {
         name = "dashboard";
-        runtimeInputs = [
-          pkgs.util-linux
-          pkgs.coreutils
-          pkgs.brightnessctl
-        ];
+        runtimeInputs = [ pkgs.brightnessctl ];
 
         text = ''
-          export TERM=linux
-
           msg="''${1:?error: no message}"
           shift
 
           case "$msg" in
             brightness)
               brightnessctl set "''${1:?error: no brightness value}"
-              ;;
-
-            screen)
-              exec {tty}<>"/dev/${cfg.tty}" || exit 1
-              cmd="''${1:-on}"
-              case "$cmd" in
-                on)
-                  setterm --blank poke <&"$tty" >&"$tty"
-                  ;;
-                off)
-                  setterm --blank force <&"$tty" >&"$tty"
-                  ;;
-                idle)
-                  setterm --blank ${toString cfg.blankMinutes} <&"$tty" >&"$tty"
-                  ;;
-                *)
-                  echo "error: unknown screen command '$cmd'"
-                  exit 1
-                  ;;
-              esac
               ;;
 
             *)
@@ -147,22 +121,24 @@ in
       evsieveArgs = lib.concatMap (line: lib.splitString " " line) [
         "--input ${toString cfg.hardware.gamepad.path} domain=pad grab"
 
-        "--copy abs:hat0x:-1 key:leftalt:1@kb key:h:1@kb"
-        "--copy abs:hat0x:-1..0~ key:leftalt:0@kb key:h:0@kb"
-        "--copy abs:hat0x:1 key:leftalt:1@kb key:l:1@kb"
-        "--copy abs:hat0x:1..~0 key:leftalt:0@kb key:l:0@kb"
-        "--copy abs:hat0y:-1 key:leftalt:1@kb key:k:1@kb"
-        "--copy abs:hat0y:-1..0~ key:leftalt:0@kb key:k:0@kb"
-        "--copy abs:hat0y:1 key:leftalt:1@kb key:j:1@kb"
-        "--copy abs:hat0y:1..~0 key:leftalt:0@kb key:j:0@kb"
+        "--copy abs:hat0x:-1 key:left:1@kb"
+        "--copy abs:hat0x:-1..0~ key:left:0@kb"
+        "--copy abs:hat0x:1 key:right:1@kb"
+        "--copy abs:hat0x:1..~0 key:right:0@kb"
+        "--copy abs:hat0y:-1 key:up:1@kb"
+        "--copy abs:hat0y:-1..0~ key:up:0@kb"
+        "--copy abs:hat0y:1 key:down:1@kb"
+        "--copy abs:hat0y:1..~0 key:down:0@kb"
 
         "--copy btn:south key:enter@kb"
         "--copy btn:east key:esc@kb"
         "--copy btn:north key:tab@kb"
         "--copy btn:west key:leftshift@kb key:tab@kb"
 
-        "--copy btn:tl key:leftalt@kb key:1@kb"
-        "--copy btn:tr key:leftalt@kb key:2@kb"
+        "--copy btn:tl key:leftmeta@kb key:1@kb"
+        "--copy btn:tr key:leftmeta@kb key:2@kb"
+        "--copy btn:select key:leftmeta@kb key:leftshift@kb key:tab@kb"
+        "--copy btn:start key:leftmeta@kb key:enter@kb"
 
         "--output @kb name=dashboard-keybinds"
       ];
@@ -187,28 +163,43 @@ in
         '';
       };
 
-      execZellij = pkgs.writeShellApplication {
-        name = "zellij";
+      dashboardSystem = pkgs.writeShellApplication {
+        name = "dashboard-system";
 
         runtimeInputs = [
+          pkgs.ghostty
           pkgs.btop
-          pkgs.coreutils
-          pkgs.fastfetch
-          pkgs.zellij
         ];
 
         text = ''
-          exec zellij --layout dashboard
+          exec ${lib.getExe pkgs.ghostty} \
+            --class=dev.dashboard.System \
+            --gtk-single-instance=false \
+            --title=System \
+            -e sh -c 'while :; do btop; sleep 1; done'
         '';
       };
+
+      dashboardInfo = pkgs.writeShellApplication {
+        name = "dashboard-info";
+
+        runtimeInputs = [
+          pkgs.ghostty
+          pkgs.fastfetch
+        ];
+
+        text = ''
+          exec ${lib.getExe pkgs.ghostty} \
+            --class=dev.dashboard.Info \
+            --gtk-single-instance=false \
+            --title=Info \
+            -e sh -c 'fastfetch; exec sleep infinity'
+        '';
+      };
+
     in
     {
       options.services.dashboard = {
-        tty = mkOption {
-          type = types.str;
-          default = "tty1";
-        };
-
         blankMinutes = mkOption {
           type = types.ints.positive;
           default = 5;
@@ -235,7 +226,13 @@ in
         users.users.dashboard = {
           isSystemUser = true;
           group = "dashboard";
-          extraGroups = [ "uinput" ];
+          extraGroups = [
+            "uinput"
+            "video"
+            "render"
+          ];
+          home = "/var/lib/dashboard";
+          createHome = true;
           shell = pkgs.bash;
         };
 
@@ -244,59 +241,6 @@ in
           ${cfg.hardware.keyboard.udevRule}
           SUBSYSTEM=="backlight", RUN+="${backlightPermissions}/bin/dashboard-backlight-permissions %k"
         '';
-
-        systemd.services.dashboard = {
-          wantedBy = [ "multi-user.target" ];
-          before = [ "getty.target" ];
-
-          conflicts = [
-            "autovt@${cfg.tty}.service"
-            "getty@${cfg.tty}.service"
-          ];
-
-          serviceConfig = {
-            User = "dashboard";
-            Group = "dashboard";
-            WorkingDirectory = "/var/empty";
-
-            Environment = [
-              "TERM=linux"
-              "XDG_CONFIG_HOME=/etc/dashboard"
-            ];
-
-            ExecStartPre = "${pkgs.ncurses}/bin/clear";
-            ExecStart = "${execZellij}/bin/zellij";
-
-            Restart = "always";
-            RestartSec = 2;
-            SuccessExitStatus = [ 1 ];
-
-            TTYPath = "/dev/${cfg.tty}";
-            TTYReset = true;
-            TTYVHangup = true;
-            TTYVTDisallocate = true;
-
-            StandardInput = "tty";
-            StandardOutput = "tty";
-          }
-          // commonSystemdHardening;
-        };
-
-        systemd.services.dashboard-idle = {
-          wantedBy = [ "multi-user.target" ];
-          after = [ "dashboard.service" ];
-
-          serviceConfig = {
-            User = "dashboard";
-            Group = "dashboard";
-            WorkingDirectory = "/var/empty";
-
-            Type = "oneshot";
-            RemainAfterExit = true;
-            ExecStart = "${dashboard}/bin/dashboard screen idle";
-          }
-          // commonSystemdHardening;
-        };
 
         systemd.services.dashboard-keybinds = {
           wantedBy = [ "multi-user.target" ];
@@ -341,8 +285,13 @@ in
         # purely for convenience
         environment.systemPackages = [
           dashboard
-          pkgs.evsieve
+          dashboardInfo
+          dashboardSystem
+          pkgs.btop
           pkgs.brightnessctl
+          pkgs.evsieve
+          pkgs.fastfetch
+          pkgs.ghostty
         ];
       };
     };

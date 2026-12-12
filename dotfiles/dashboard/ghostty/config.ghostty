@@ -1,0 +1,35 @@
+font-family = "monospace"
+font-size = 16
+
+background = #151011
+foreground = #f5d492
+cursor-color = #ff9000
+cursor-text = #1a1310
+selection-background = #4a3520
+selection-foreground = #fff0d2
+
+palette = 0=#1e1815
+palette = 1=#c9563a
+palette = 2=#8f8a22
+palette = 3=#c08a3e
+palette = 4=#7c8896
+palette = 5=#a97c63
+palette = 6=#7fa394
+palette = 7=#d8bc94
+palette = 8=#6e5847
+palette = 9=#e56f52
+palette = 10=#a6a20f
+palette = 11=#d99945
+palette = 12=#a6b2c0
+palette = 13=#e8c98b
+palette = 14=#a9c7b6
+palette = 15=#fff0d2
+
+background-opacity = 0.86
+background-blur = true
+
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+window-decoration = false
+gtk-single-instance = false

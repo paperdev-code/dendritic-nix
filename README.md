@@ -29,7 +29,7 @@ Features:
 
 - Also ephemeral using nix preservation and tmpfs.
 - OpenSSH server for remote configuration.
-- A TTY dashboard using Zellij.
+- A graphical dashboard controllable with the built-in gamepad.
 
 (silly image)
 

@@ -16,7 +16,7 @@
 
     - Also ephemeral using nix preservation and tmpfs.
     - OpenSSH server for remote configuration.
-    - A TTY dashboard using Zellij.
+    - A graphical dashboard controllable with the built-in gamepad.
 
     (silly image)
   '';
@@ -31,16 +31,16 @@
       boot
       common
       cpu.amd
+      dashboard
       egress-only
       hardware.blaze-seven
       persistence
       performance
-      services.dashboard
       services.frp.client
       services.gregtech-nh
       services.openssh
       stubs
-      users.default.jorn
+      users.jorn
       working-hours
       zswap
     ];

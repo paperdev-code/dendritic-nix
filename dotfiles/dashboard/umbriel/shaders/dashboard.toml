@@ -1,0 +1,21 @@
+[effects.preset.dashboard-screen]
+kind = "screen"
+shader = "screen.glsl"
+palette = true
+
+[effects.preset.dashboard-border]
+kind = "border"
+shader = "border.glsl"
+palette = true
+padding = 64
+speed = 1.0
+
+[effects.preset.dashboard-border.light]
+spread = 36
+intensity = 1.0
+threshold = 0.40
+
+[effects.preset.dashboard-workspace]
+kind = "animation"
+shader = "workspace.glsl"
+palette = true

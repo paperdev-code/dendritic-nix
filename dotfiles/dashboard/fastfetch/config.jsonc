@@ -1,0 +1,70 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "builtin",
+        "source": "NixOS",
+        "padding": {
+            "left": 3,
+            "right": 10,
+            "top": 2
+        },
+        "color": {
+            "1": "bright_yellow",
+            "2": "bright_yellow",
+            "3": "bright_yellow",
+            "4": "bright_yellow",
+            "5": "bright_yellow",
+            "6": "bright_yellow"
+        }
+    },
+    "display": {
+        "separator": ": ",
+        "brightColor": false,
+        "color": {
+            "keys": "yellow",
+            "title": "bright_yellow",
+            "output": "bright_white",
+            "separator": "bright_black"
+        },
+        "key": {
+            "type": "string",
+            "width": 24
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        "os",
+        "host",
+        "kernel",
+        "uptime",
+        "datetime",
+        "cpu",
+        "gpu",
+        "memory",
+        "swap",
+        "disk",
+        {
+            "type": "localip",
+            "key": "Local IP"
+        },
+        "wifi",
+        "loadavg",
+        "processes",
+        {
+            "type": "battery",
+            "key": "Battery"
+        },
+        {
+            "type": "poweradapter",
+            "key": "Power"
+        },
+        {
+            "type": "display",
+            "key": "Display"
+        },
+        "gamepad",
+        "break",
+        "colors"
+    ]
+}
