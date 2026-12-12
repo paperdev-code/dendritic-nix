@@ -30,6 +30,7 @@ Features:
 - Also ephemeral using nix preservation and tmpfs.
 - OpenSSH server for remote configuration.
 - A graphical dashboard controllable with the built-in gamepad.
+- Autolith agent
 
 (silly image)
 

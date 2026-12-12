@@ -17,6 +17,7 @@
     - Also ephemeral using nix preservation and tmpfs.
     - OpenSSH server for remote configuration.
     - A graphical dashboard controllable with the built-in gamepad.
+    - Autolith agent
 
     (silly image)
   '';
@@ -36,6 +37,7 @@
       hardware.blaze-seven
       persistence
       performance
+      services.autolith
       services.frp.client
       services.gregtech-nh
       services.openssh
@@ -46,7 +48,10 @@
     ];
 
     # provide access to minecraft server management
-    users.users.jorn.extraGroups = [ "minecraft" ];
+    users.users.jorn.extraGroups = [
+      "minecraft"
+      "autolith"
+    ];
 
     boot.initrd.availableKernelModules = [
       "nvme"
