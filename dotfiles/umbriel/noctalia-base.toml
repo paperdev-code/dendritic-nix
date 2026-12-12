@@ -1,3 +1,10 @@
+[include.optional]
+files = [
+  # noctalia's template is named noctalia.toml
+  # hence, this is now noctalia-base.toml...
+  "noctalia.toml",
+]
+
 [general]
 autostart = ["noctalia"]
 
