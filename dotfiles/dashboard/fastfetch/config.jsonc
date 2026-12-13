@@ -37,28 +37,13 @@
         "os",
         "host",
         "kernel",
-        "uptime",
-        "datetime",
         "cpu",
         "gpu",
-        "memory",
-        "swap",
-        "disk",
         {
             "type": "localip",
             "key": "Local IP"
         },
         "wifi",
-        "loadavg",
-        "processes",
-        {
-            "type": "battery",
-            "key": "Battery"
-        },
-        {
-            "type": "poweradapter",
-            "key": "Power"
-        },
         {
             "type": "display",
             "key": "Display"
