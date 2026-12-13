@@ -7,6 +7,7 @@
       networking
       nix
       stubs
+      programs.tack
       programs.utils
     ];
 

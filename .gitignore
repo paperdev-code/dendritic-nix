@@ -1,2 +1,4 @@
 .direnv
+.tack/patched
+.tack/patched-*
 result

@@ -1,0 +1,76 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+[all_follow]
+nixpkgs = "nixpkgs"
+systems = "systems"
+
+[omit_inputs]
+names = ["flake-compat", "tack:cachix"]
+
+[inputs]
+
+[inputs.disko]
+url = "github:nix-community/disko"
+tag = "v{version}"
+
+[inputs.disko.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.hjem]
+url = "github:paperdev-code/hjem"
+
+[inputs.hjem.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.llm-agents]
+url = "github:numtide/llm-agents.nix"
+
+[inputs.llm-agents.follows]
+nixpkgs = "nixpkgs"
+systems = "systems"
+
+[inputs.luciole]
+url = "github:noctalia-dev/luciole"
+tag = "v{version}"
+
+[inputs.luciole.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.minecraft]
+url = "github:infinidoge/nix-minecraft"
+type = "fetch"
+
+[inputs.nix]
+url = "github:NixOS/nix"
+type = "fetch"
+
+[inputs.nixpkgs]
+url = "github:paperdev-code/void-flake"
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia"
+tag = "v{version}"
+
+[inputs.noctalia.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.noctalia-greeter]
+url = "github:noctalia-dev/noctalia-greeter"
+tag = "v{version}"
+
+[inputs.noctalia-greeter.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.system]
+url = "github:paperdev-code/void-flake"
+type = "fetch"
+
+[inputs.umbriel]
+url = "github:noctalia-dev/umbriel"
+tag = "v{version}"
+
+[inputs.umbriel.follows]
+nixpkgs = "nixpkgs"
