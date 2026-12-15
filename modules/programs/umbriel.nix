@@ -44,7 +44,6 @@ in
       files.".config/umbriel/config.toml" = {
         source = paths.dotfile "umbriel/config.toml";
         type = "copy";
-        permissions = "644";
       };
 
       files.".config/umbriel/generated.toml".source =

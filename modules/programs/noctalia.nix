@@ -22,12 +22,13 @@
 
   modules.programs.noctalia.hjem = _: {
     programs.umbriel.settings.include.files = [
-      "noctalia-base.toml"
+      "noctalia.toml"
     ];
 
-    files.".config/umbriel/noctalia-base.toml" = {
-      source = paths.dotfile "umbriel/noctalia-base.toml";
+    files.".config/umbriel/noctalia.toml" = {
+      source = paths.dotfile "umbriel/noctalia.toml";
       type = "copy";
+      permissions = "644";
     };
     files.".config/noctalia/wallpaper.jpg".source = paths.dotfile "noctalia/wallpaper.jpg";
 
