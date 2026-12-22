@@ -42,6 +42,7 @@
       performance
       social
       users.default.jorn
+      zswap
     ];
 
     boot.initrd.availableKernelModules = [
@@ -120,6 +121,13 @@
         ];
       };
     };
+
+    swapDevices = [
+      {
+        device = "/persist/swapfile";
+        size = 1024 * 32;
+      }
+    ];
 
     fileSystems."/persist".neededForBoot = true;
     persistence.persistentPath = "/persist";
