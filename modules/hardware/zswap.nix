@@ -8,6 +8,15 @@
       acceptThresholdPercent = 90;
     };
 
+    # use earlyoom instead of systemd-oomd
+    # systemd-oomd kills my nix builds too fast :P
+    systemd.oomd.enable = false;
+
+    services.earlyoom = {
+      enable = true;
+      enableNotifications = true;
+    };
+
     assertions = [
       {
         assertion = this.config.swapDevices != [ ];
