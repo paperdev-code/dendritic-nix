@@ -13,6 +13,7 @@
   modules.gaming.hjem = _: {
     imports = with config.classes.hjem.programs; [
       minecraft
+      rpcs3
     ];
   };
 }
