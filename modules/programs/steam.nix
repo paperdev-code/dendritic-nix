@@ -3,14 +3,11 @@
   modules.programs.steam.nixos = { pkgs, ... }: {
     programs.steam = {
       enable = true;
-      extraCompatPackages = [
-        pkgs.proton-ge-bin
-      ];
+      protontricks.enable = true;
       remotePlay.openFirewall = true;
     };
 
     environment.systemPackages = [
-      pkgs.protontricks
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.lsfg-vk
     ];
 
