@@ -14,6 +14,7 @@
 
   modules.desktop.hjem = _: {
     imports = with config.classes.hjem.programs; [
+      bottles
       firefox
       ghostty
     ];
