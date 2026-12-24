@@ -2,6 +2,7 @@
   "$declared": {
     "disko": "github:nix-community/disko",
     "hjem": "github:paperdev-code/hjem",
+    "lgb": "github:paperdev-code/lgb",
     "llm-agents": "github:numtide/llm-agents.nix",
     "luciole": "github:noctalia-dev/luciole",
     "minecraft": "github:infinidoge/nix-minecraft",
@@ -30,6 +31,15 @@
     "rev": "4f065b56765881c00655735c85f923adc65f2f8f",
     "narHash": "sha256-0CSfgAoqjLHSCoub/C10s4TMCPU+3accStfnrifeAsU=",
     "lastModified": 1797544772,
+    "public": true
+  },
+  "lgb": {
+    "type": "github",
+    "owner": "paperdev-code",
+    "repo": "lgb",
+    "rev": "0bdbda5923034d26f6dfa75c1d9192544ef34068",
+    "narHash": "sha256-YBu+QHoncagBv9nGdP+k8fRZzfh10+zBigopzoXahsE=",
+    "lastModified": 1798152669,
     "public": true
   },
   "llm-agents": {

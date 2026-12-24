@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   modules.desktop.nixos = _: {
     imports = with config.classes.nixos; [
@@ -14,6 +14,7 @@
 
   modules.desktop.hjem = _: {
     imports = with config.classes.hjem.programs; [
+      inputs.lgb.hjemModules.default
       bottles
       firefox
       ghostty

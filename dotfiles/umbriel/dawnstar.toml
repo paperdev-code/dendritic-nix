@@ -21,3 +21,17 @@ mode = "2560x1440@180"
 scale = 1
 position = [2560, 0]
 focus_at_startup = true
+
+# Looking Glass Go
+
+[output.DP-6]
+mode = "1440x2560@60"
+position = [5120, 0]
+scale = 1.0
+transform = "normal"
+
+[[window_rule]]
+match.app_id = "^LookingGlassBridge$"
+match.title = "^Looking Glass Bridge$"
+default_output = "DP-6"
+default_fullscreen = true

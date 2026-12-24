@@ -74,3 +74,9 @@ tag = "v{version}"
 
 [inputs.umbriel.follows]
 nixpkgs = "nixpkgs"
+
+[inputs.lgb]
+url = "github:paperdev-code/lgb"
+
+[inputs.lgb.follows]
+main = "main"
