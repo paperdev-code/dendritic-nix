@@ -17,6 +17,7 @@
       bottles
       firefox
       ghostty
+      remarkable
     ];
   };
 }
