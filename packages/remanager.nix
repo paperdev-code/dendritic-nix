@@ -70,6 +70,13 @@ buildGoModule {
     cp -r ${frontend}/. frontend/dist/
   '';
 
+  postInstall = ''
+    install -Dm644 ${src}/flatpak/io.scottlabs.reManager.desktop \
+      $out/share/applications/io.scottlabs.reManager.desktop
+    install -Dm644 ${src}/assets/icon.svg \
+      $out/share/icons/hicolor/scalable/apps/io.scottlabs.reManager.svg
+  '';
+
   meta.license = lib.licenses.gpl3Only;
   meta.mainProgram = "reManager";
 }
