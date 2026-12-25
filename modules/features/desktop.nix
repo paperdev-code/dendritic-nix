@@ -15,6 +15,7 @@
   modules.desktop.hjem = _: {
     imports = with config.classes.hjem.programs; [
       inputs.lgb.hjemModules.default
+      blender
       bottles
       firefox
       ghostty
