@@ -1,4 +1,5 @@
 .direnv
+.ramblings
 .tack/patched
 .tack/patched-*
 result
